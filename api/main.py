@@ -72,4 +72,3 @@ def predict(hora: Hora) -> Previsao:
     cnt = float(estado["modelo"].predict(X)[0])
     # Regra de negócio: aluguel não é negativo nem fracionado.
     return Previsao(cnt=max(0, round(cnt)), model_version=estado["versao"])
-build de teste
