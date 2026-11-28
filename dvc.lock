@@ -68,14 +68,14 @@ stages:
           experiment: bike-demand-pipeline
         train:
           learning_rate: 0.1
-          max_iter: 300
+          max_iter: 500
           max_leaf_nodes: 15
           random_state: 42
     outs:
     - path: models
       hash: md5
-      md5: 8483c46a4b3db9737644ebad752de233.dir
-      size: 553537
+      md5: e4fa9ef42c5429aaa85a9aa37540a681.dir
+      size: 666625
       nfiles: 2
   evaluate:
     cmd: python src/evaluate.py
@@ -86,8 +86,8 @@ stages:
       size: 36998
     - path: models
       hash: md5
-      md5: 8483c46a4b3db9737644ebad752de233.dir
-      size: 553537
+      md5: e4fa9ef42c5429aaa85a9aa37540a681.dir
+      size: 666625
       nfiles: 2
     - path: src/bike.py
       hash: md5
@@ -100,7 +100,7 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: a0297a149423e7a21c1d774368c47aff
+      md5: b38b8b2f8a1d57e7badca0eb652c7108
       size: 87
   plot:
     cmd: python src/plot.py
@@ -111,8 +111,8 @@ stages:
       size: 36998
     - path: models
       hash: md5
-      md5: 8483c46a4b3db9737644ebad752de233.dir
-      size: 553537
+      md5: e4fa9ef42c5429aaa85a9aa37540a681.dir
+      size: 666625
       nfiles: 2
     - path: src/plot.py
       hash: md5
@@ -121,5 +121,26 @@ stages:
     outs:
     - path: reports/previsto_vs_real.png
       hash: md5
-      md5: 85738105612d771febbfa1c469d3fe0e
-      size: 131505
+      md5: 8e0a5cf0f5afa83bebbfd6ab3099706e
+      size: 131212
+  compare:
+    cmd: python desafio01/compare_models.py
+    deps:
+    - path: data/split/test.csv
+      hash: md5
+      md5: d53a2c5205af26fa4c086b084773afd4
+      size: 36998
+    - path: desafio01/compare_models.py
+      hash: md5
+      md5: 1081e4a11b70ffdea805b20d2c630453
+      size: 3334
+    - path: models
+      hash: md5
+      md5: e4fa9ef42c5429aaa85a9aa37540a681.dir
+      size: 666625
+      nfiles: 2
+    outs:
+    - path: reports/comparacao.json
+      hash: md5
+      md5: a7c426997f8efb90c2b5bdfb7d8d02b7
+      size: 349
